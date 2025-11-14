@@ -1,9 +1,13 @@
 const express = require("express");
 const fetch = require("node-fetch");
-const app = express();
 const cors = require("cors");
+const app = express();
 
 app.use(cors());
+
+app.get("/", (req, res) => {
+  res.send("Discord OAuth server is running!");
+});
 
 app.get("/auth/callback", async (req, res) => {
   const code = req.query.code;
@@ -12,7 +16,7 @@ app.get("/auth/callback", async (req, res) => {
 
   const params = new URLSearchParams();
   params.append("client_id", "1438709059644690517");
-  params.append("client_secret", "7neQjlbFjrhYFa2p1oHDKl9PYASOAwla");
+  params.append("client_secret", "YOUR_CLIENT_SECRET");
   params.append("grant_type", "authorization_code");
   params.append("code", code);
   params.append("redirect_uri", "https://jejekingyt.github.io/Dashboard/callback.html");
@@ -24,7 +28,6 @@ app.get("/auth/callback", async (req, res) => {
   });
 
   const tokenData = await tokenRes.json();
-  console.log("Token Response:", tokenData);
 
   const userRes = await fetch("https://discord.com/api/users/@me", {
     headers: {
